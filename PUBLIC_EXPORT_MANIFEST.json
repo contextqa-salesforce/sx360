@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "description": "Allowlisted clean-room export for the SX360 Release Evidence Register community repository.",
+  "historyPolicy": "Copy current allowlisted files only. Never copy .git or private repository history.",
+  "mappings": [
+    { "source": "LICENSE", "destination": "LICENSE", "kind": "file" },
+    { "source": "open-source/README.md", "destination": "README.md", "kind": "file" },
+    { "source": "open-source/NOTICE", "destination": "NOTICE", "kind": "file" },
+    { "source": "open-source/CONTRIBUTING.md", "destination": "CONTRIBUTING.md", "kind": "file" },
+    { "source": "open-source/SECURITY.md", "destination": "SECURITY.md", "kind": "file" },
+    { "source": "open-source/CODE_OF_CONDUCT.md", "destination": "CODE_OF_CONDUCT.md", "kind": "file" },
+    { "source": "open-source/GOVERNANCE.md", "destination": "GOVERNANCE.md", "kind": "file" },
+    { "source": "open-source/ROADMAP.md", "destination": "ROADMAP.md", "kind": "file" },
+    { "source": "open-source/TRADEMARKS.md", "destination": "TRADEMARKS.md", "kind": "file" },
+    { "source": "open-source/CHANGELOG.md", "destination": "CHANGELOG.md", "kind": "file" },
+    { "source": "open-source/LAUNCH_CHECKLIST.md", "destination": "LAUNCH_CHECKLIST.md", "kind": "file" },
+    { "source": "open-source/GTM_PLAYBOOK.md", "destination": "GTM_PLAYBOOK.md", "kind": "file" },
+    { "source": "open-source/package.json", "destination": "package.json", "kind": "file" },
+    { "source": "open-source/.gitignore", "destination": ".gitignore", "kind": "file" },
+    { "source": "open-source/.github", "destination": ".github", "kind": "directory" },
+    { "source": "open-source/export-manifest.json", "destination": "PUBLIC_EXPORT_MANIFEST.json", "kind": "file" },
+    { "source": "open-source/scripts/public-boundary.mjs", "destination": "scripts/public-boundary.mjs", "kind": "file" },
+    { "source": "open-source/scripts/verify-public-tree.mjs", "destination": "scripts/verify-public-tree.mjs", "kind": "file" },
+    {
+      "source": "open-source/hosting.example.json",
+      "destination": "apps/sx360-public/.openai/hosting.example.json",
+      "kind": "file"
+    },
+    {
+      "source": "apps/sx360-public",
+      "destination": "apps/sx360-public",
+      "kind": "directory",
+      "exclude": [
+        ".openai",
+        ".next",
+        ".vinext",
+        ".wrangler",
+        "coverage",
+        "dist",
+        "node_modules",
+        "public/salesforce-release-lab-og.jpg",
+        "public/sx360-release-evidence-og.png"
+      ]
+    },
+    {
+      "source": "packages/release-control",
+      "destination": "packages/release-control",
+      "kind": "directory",
+      "exclude": ["coverage", "dist", "node_modules"]
+    },
+    {
+      "source": "packages/release-assets",
+      "destination": "packages/release-assets",
+      "kind": "directory",
+      "exclude": ["coverage", "dist", "node_modules"]
+    }
+  ],
+  "alwaysExcluded": [
+    ".git",
+    ".sx360",
+    ".env",
+    "apps/sx360-app",
+    "packages/assurance",
+    "packages/automation",
+    "packages/context-connectors",
+    "packages/contextqa",
+    "packages/core",
+    "packages/executive-report",
+    "packages/salesforce",
+    "packages/salesforce-assets",
+    "private repository history",
+    "internal documentation and QA artifacts"
+  ]
+}

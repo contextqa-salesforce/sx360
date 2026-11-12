@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-08-05",
+  "releases": ["Summer-26"],
+  "orgArchetypes": [
+    {
+      "id": "sales-cloud-standard",
+      "label": "Sales Cloud with standard Lead and Opportunity configuration",
+      "status": "needed"
+    },
+    {
+      "id": "sales-cloud-custom-layouts",
+      "label": "Sales Cloud with custom Lightning layouts and labels",
+      "status": "needed"
+    },
+    {
+      "id": "sales-cloud-restricted-persona",
+      "label": "Sales Cloud with restricted Sales Rep permissions",
+      "status": "needed"
+    }
+  ],
+  "assets": {
+    "lead-to-closed-won@0.1.0": {
+      "tier": "candidate",
+      "executionStatus": "not-run",
+      "note": "Declarative example only. Adapt it to the target sandbox and attach independent execution evidence before relying on it."
+    }
+  }
+}

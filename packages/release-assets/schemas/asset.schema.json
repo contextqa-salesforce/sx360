@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sx360:schema:release-asset:v1",
+  "title": "SX360 Salesforce release asset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "name", "version", "license", "salesforce", "bindings", "stages"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "license": { "type": "string", "enum": ["Apache-2.0", "MIT"] },
+    "description": { "type": "string", "maxLength": 2000 },
+    "tags": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "salesforce": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clouds", "releases", "objects"],
+      "properties": {
+        "clouds": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "editions": { "type": "array", "items": { "type": "string" } },
+        "releases": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "objects": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "requiredPermissions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "bindings": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["description", "required"],
+        "properties": {
+          "description": { "type": "string" },
+          "required": { "type": "boolean" },
+          "default": {}
+        }
+      }
+    },
+    "stages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["setup", "browser", "assertions", "cleanup"],
+      "properties": {
+        "setup": { "$ref": "#/$defs/apiStage" },
+        "browser": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "steps"],
+          "properties": {
+            "name": { "type": "string" },
+            "steps": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+            "tags": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "assertions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              { "$ref": "#/$defs/soqlAssertion" },
+              { "$ref": "#/$defs/apiAssertion" }
+            ]
+          }
+        },
+        "cleanup": { "$ref": "#/$defs/apiStage" }
+      }
+    },
+    "certification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tier": { "enum": ["candidate", "silver", "gold"] },
+        "minimumOrgArchetypes": { "type": "integer", "minimum": 1 },
+        "lastCertifiedRelease": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "path"],
+      "properties": {
+        "method": { "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"] },
+        "path": { "type": "string", "minLength": 1 },
+        "query": { "type": "object" },
+        "body": {},
+        "expectedStatus": { "type": "integer", "minimum": 100, "maximum": 599 },
+        "storeAs": { "type": "string" },
+        "validations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["jsonPath", "operator", "expected"],
+            "properties": {
+              "jsonPath": { "type": "string" },
+              "operator": { "enum": ["equals", "notEquals", "contains", "exists", "greaterThan", "lessThan"] },
+              "expected": {}
+            }
+          }
+        }
+      }
+    },
+    "apiStage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "requests"],
+      "properties": {
+        "name": { "type": "string" },
+        "requests": { "type": "array", "items": { "$ref": "#/$defs/request" }, "minItems": 1 }
+      }
+    },
+    "soqlAssertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "name", "query", "validations"],
+      "properties": {
+        "type": { "const": "salesforce.soql" },
+        "name": { "type": "string" },
+        "query": { "type": "string", "minLength": 1 },
+        "validations": { "$ref": "#/$defs/request/properties/validations" }
+      }
+    },
+    "apiAssertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "name", "request"],
+      "properties": {
+        "type": { "const": "salesforce.api" },
+        "name": { "type": "string" },
+        "request": { "$ref": "#/$defs/request" }
+      }
+    }
+  }
+}

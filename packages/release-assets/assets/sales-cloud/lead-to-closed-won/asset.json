@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "id": "lead-to-closed-won",
+  "name": "Salesforce Lead to Closed Won",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "description": "A provider-neutral candidate plan for synthetic seed data, lead conversion, opportunity progression, persisted-state assertions, and explicit cleanup.",
+  "tags": ["sales-cloud", "lead", "opportunity", "golden-path"],
+  "salesforce": {
+    "clouds": ["Sales Cloud"],
+    "editions": ["Enterprise", "Unlimited", "Developer"],
+    "releases": ["Summer-26"],
+    "objects": ["Lead", "Account", "Contact", "Opportunity"],
+    "requiredPermissions": ["Lead.Create", "Lead.Convert", "Opportunity.Edit"]
+  },
+  "bindings": {
+    "LEAD_FIRST_NAME": {
+      "description": "Synthetic lead first name",
+      "required": false,
+      "default": "SX360"
+    },
+    "LEAD_LAST_NAME": {
+      "description": "Synthetic unique lead last name",
+      "required": true
+    },
+    "LEAD_COMPANY": {
+      "description": "Synthetic company name",
+      "required": true
+    },
+    "QUALIFIED_STATUS": {
+      "description": "Org-specific lead status used for the synthetic record",
+      "required": false,
+      "default": "Open - Not Contacted"
+    },
+    "INITIAL_STAGE": {
+      "description": "Initial opportunity stage",
+      "required": false,
+      "default": "Prospecting"
+    },
+    "CLOSED_WON_STAGE": {
+      "description": "Closed-won stage label",
+      "required": false,
+      "default": "Closed Won"
+    },
+    "CLOSE_DATE": {
+      "description": "Close date in YYYY-MM-DD",
+      "required": true
+    },
+    "LEAD_ID": {
+      "description": "Created lead ID supplied from setup response",
+      "required": false,
+      "default": "{{SETUP_LEAD_ID}}"
+    },
+    "OPPORTUNITY_ID": {
+      "description": "Converted opportunity ID supplied from browser or API state",
+      "required": false,
+      "default": "{{CONVERTED_OPPORTUNITY_ID}}"
+    }
+  },
+  "stages": {
+    "setup": {
+      "name": "Create synthetic lead",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/sobjects/Lead",
+          "body": {
+            "FirstName": "${LEAD_FIRST_NAME}",
+            "LastName": "${LEAD_LAST_NAME}",
+            "Company": "${LEAD_COMPANY}",
+            "Status": "${QUALIFIED_STATUS}"
+          },
+          "expectedStatus": 201,
+          "storeAs": "setupLead",
+          "validations": [
+            { "jsonPath": "id", "operator": "exists", "expected": true },
+            { "jsonPath": "success", "operator": "equals", "expected": true }
+          ]
+        }
+      ]
+    },
+    "browser": {
+      "name": "Convert lead and close the opportunity",
+      "tags": ["browser", "sales-rep"],
+      "steps": [
+        "Open the Salesforce Lead record with ID ${LEAD_ID}.",
+        "Verify the lead company is ${LEAD_COMPANY} and status is ${QUALIFIED_STATUS}.",
+        "Convert the lead and create an Account, Contact, and Opportunity.",
+        "Open the converted Opportunity.",
+        "Set Stage to ${CLOSED_WON_STAGE} and Close Date to ${CLOSE_DATE}.",
+        "Save and verify the success confirmation and displayed stage ${CLOSED_WON_STAGE}."
+      ]
+    },
+    "assertions": [
+      {
+        "type": "salesforce.soql",
+        "name": "Lead conversion persisted",
+        "query": "SELECT Id, IsConverted, ConvertedAccountId, ConvertedContactId, ConvertedOpportunityId FROM Lead WHERE Id = '${LEAD_ID}'",
+        "validations": [
+          { "jsonPath": "totalSize", "operator": "equals", "expected": 1 },
+          { "jsonPath": "records[0].IsConverted", "operator": "equals", "expected": true },
+          { "jsonPath": "records[0].ConvertedAccountId", "operator": "exists", "expected": true },
+          { "jsonPath": "records[0].ConvertedOpportunityId", "operator": "exists", "expected": true }
+        ]
+      },
+      {
+        "type": "salesforce.soql",
+        "name": "Opportunity reached Closed Won",
+        "query": "SELECT Id, StageName, CloseDate, AccountId FROM Opportunity WHERE Id = '${OPPORTUNITY_ID}'",
+        "validations": [
+          { "jsonPath": "totalSize", "operator": "equals", "expected": 1 },
+          { "jsonPath": "records[0].StageName", "operator": "equals", "expected": "${CLOSED_WON_STAGE}" },
+          { "jsonPath": "records[0].CloseDate", "operator": "equals", "expected": "${CLOSE_DATE}" }
+        ]
+      }
+    ],
+    "cleanup": {
+      "name": "Remove synthetic opportunity and converted records",
+      "requests": [
+        {
+          "method": "DELETE",
+          "path": "/sobjects/Opportunity/${OPPORTUNITY_ID}",
+          "expectedStatus": 204,
+          "storeAs": "cleanupOpportunity"
+        },
+        {
+          "method": "DELETE",
+          "path": "/sobjects/Lead/${LEAD_ID}",
+          "expectedStatus": 204,
+          "storeAs": "cleanupLead"
+        }
+      ]
+    }
+  },
+  "certification": {
+    "tier": "candidate",
+    "minimumOrgArchetypes": 3
+  }
+}

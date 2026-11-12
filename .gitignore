@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.next/
+.vinext/
+.wrangler/
+coverage/
+*.log
+*.tsbuildinfo
+.DS_Store
+
+# Local and production environment values are never source artifacts.
+.env
+.env.*
+!.env.example
+
+# Hosting bindings are local/generated. Only the example is public.
+apps/sx360-public/.openai/hosting.json
+
+# Local release data must stay on the user's machine.
+.sx360/

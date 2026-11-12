@@ -1,0 +1,48 @@
+name: Bug report
+description: Report reproducible incorrect behavior using synthetic data.
+title: "[Bug]: "
+labels: [bug, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never paste credentials, org metadata, customer data, evidence URLs, logs, traces, or real reports. Use synthetic data.
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened?
+      description: Include expected and actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Provide synthetic steps or a small synthetic CSV.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SX360 version or commit
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Chrome or Chromium
+        - Firefox
+        - Safari
+        - Edge
+        - Other or not applicable
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Data-safety confirmation
+      options:
+        - label: I used synthetic data and removed credentials, identifiers, private URLs, and customer information.
+          required: true

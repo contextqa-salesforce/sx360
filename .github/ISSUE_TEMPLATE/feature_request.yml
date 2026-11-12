@@ -1,0 +1,46 @@
+name: Feature request
+description: Propose a user problem and the smallest provider-neutral outcome.
+title: "[Feature]: "
+labels: [enhancement, needs-triage]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem
+      description: Who experiences it, during which release decision, and what happens today?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: Describe success without prescribing implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Validation evidence
+      description: How many teams asked, and what workflow or decision would change? Use no customer data.
+    validations:
+      required: true
+  - type: dropdown
+    id: boundary
+    attributes:
+      label: Network or data impact
+      options:
+        - None; local-only
+        - Optional aggregate analytics only
+        - Optional provider-neutral evidence adapter
+        - Requires design and security review
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Public-boundary confirmation
+      options:
+        - label: The core register remains useful without a managed provider.
+          required: true
+        - label: This issue contains no customer, org, credential, or private execution data.
+          required: true

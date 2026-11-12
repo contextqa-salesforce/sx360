@@ -1,0 +1,26 @@
+{
+  "name": "sx360-release-evidence-register",
+  "version": "0.1.0",
+  "description": "Open-source, local-first Salesforce release evidence register.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm --workspace @sx360/public run dev",
+    "build": "npm --workspace @sx360/public run build",
+    "test": "npm run test:release-control && npm run test:release-assets && npm run test:public",
+    "test:release-control": "npm --workspace @sx360/release-control run test",
+    "test:release-assets": "npm --workspace @sx360/release-assets run test",
+    "test:public": "npm --workspace @sx360/public run test",
+    "typecheck": "npm --workspace @sx360/public run typecheck",
+    "lint": "npm --workspace @sx360/public run lint",
+    "verify:public-tree": "node scripts/verify-public-tree.mjs"
+  }
+}
