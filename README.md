@@ -38,6 +38,8 @@ or review process. Teams that want automated evidence collection can connect a
 runner later or use an optional managed validation service. The register remains
 usable without that service.
 
+See [the evidence handoff guide](docs/EVIDENCE-HANDOFF.md) for bringing a reviewed org-change assessment into the existing CSV register without confusing captured configuration with executed proof.
+
 ## Salesforce impact-analysis scope
 
 | Area | Current community release | Next capability |
