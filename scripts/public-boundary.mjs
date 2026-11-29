@@ -22,6 +22,9 @@ const ROOT_FILES = new Set([
   "package.json",
 ]);
 
+// Individually reviewed public guides; do not open the whole docs tree.
+const PUBLIC_GUIDES = new Set(["docs/EVIDENCE-HANDOFF.md"]);
+
 const PUBLIC_PREFIXES = [
   ".github/",
   "apps/sx360-public/",
@@ -123,7 +126,7 @@ export function assertSafePublicPath(relativePath) {
   if (DENIED_PUBLIC_PATHS.has(posix)) {
     throw new Error(`Undocumented or intermediate asset is not public: ${posix}`);
   }
-  if (!ROOT_FILES.has(posix) && !PUBLIC_PREFIXES.some((prefix) => posix.startsWith(prefix))) {
+  if (!ROOT_FILES.has(posix) && !PUBLIC_GUIDES.has(posix) && !PUBLIC_PREFIXES.some((prefix) => posix.startsWith(prefix))) {
     throw new Error(`Path is outside the public repository boundary: ${posix}`);
   }
   return posix;

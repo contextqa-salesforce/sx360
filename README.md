@@ -10,6 +10,26 @@ It is useful before a release review because it turns scattered release notes,
 test links, and assumptions into one explicit register. It does not replace
 engineering judgment or promise that a release is safe.
 
+## Who it helps and why
+
+- **Release owners:** bring changes, owners and missing proof into one review before a release deadline.
+- **Implementation and migration teams:** record the agreed validation targets and evidence needed for acceptance.
+- **Delivery partners:** hand over a readable release decision with explicit exceptions and next actions.
+
+The outcome is a clearer evidence review, not automated discovery or a guarantee that a release is safe. A large number of evidence links does not establish requirement coverage: reviewers must check that each required behavior has current, relevant proof.
+
+## How it fits with ContextQA and org intelligence
+
+This repository is the **community review surface**. ContextQA's separate internal SX360 tooling can capture authorized Salesforce metadata, compare snapshots and propose affected components and tests. The ContextQA platform can execute supported tests and supply run evidence. Those capabilities, their credentials and their hosting are not included here.
+
+The intended handoff is:
+
+**Org/configuration assessment → reviewed test selection → authorized execution → reviewed evidence → this register's release decision.**
+
+Today that handoff uses the existing manual or CSV workflow described in the [evidence handoff guide](docs/EVIDENCE-HANDOFF.md). There is no bundled automatic connection to the internal engine or runner. The register remains provider-neutral and usable with other tools.
+
+For an org-specific assessment or test execution, explore [ContextQA Salesforce testing](https://contextqa.com/solutions/salesforce-testing/?utm_source=github&utm_medium=developer_referral&utm_campaign=sx360&utm_content=readme_contextqa_fit). Keep the provider's verified results separate from this register's supplied evidence claims.
+
 ## What the community edition does
 
 - creates a release register from sample data, manual rows, or bounded CSV;
@@ -42,11 +62,11 @@ See [the evidence handoff guide](docs/EVIDENCE-HANDOFF.md) for bringing a review
 
 ## Salesforce impact-analysis scope
 
-| Area | Current community release | Next capability |
+| Area | Current community release | Automation outside this edition |
 | --- | --- | --- |
-| Upcoming Salesforce seasonal release | Manually register published release changes, owners, deadlines, risk, and test evidence. | Retrieve official release updates and match them against verified test steps. |
-| Apex code impact | Record reviewer-supplied affected components and evidence. | Automated Apex dependency and code-change impact analysis is roadmap work. |
-| Configuration impact | Record configuration changes and their validation evidence. | Automated metadata/configuration diff and dependency analysis is roadmap work. |
+| Upcoming Salesforce seasonal release | Manually register published release changes, owners, deadlines, risk, and test evidence. | Requires a separate release-intelligence service and verified test-step access. |
+| Apex code impact | Record reviewer-supplied affected components and evidence. | Requires a separate org/code intelligence engine; not bundled here. |
+| Configuration impact | Record configuration changes and their validation evidence. | Requires a separate org connector and snapshot/dependency engine; not bundled here. |
 
 A `GO` recommendation reflects the supplied register and its deterministic rules;
 it is not an independent prediction that a seasonal Salesforce release is safe.
