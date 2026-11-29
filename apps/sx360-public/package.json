@@ -21,7 +21,7 @@
     "@sx360/release-assets": "0.1.0",
     "@sx360/release-control": "0.1.0",
     "drizzle-orm": "0.45.2",
-    "next": "16.2.12",
+    "next": "16.4.6",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
