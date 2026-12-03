@@ -3,6 +3,7 @@
   "description": "Allowlisted clean-room export for the SX360 Release Evidence Register community repository.",
   "historyPolicy": "Copy current allowlisted files only. Never copy .git or private repository history.",
   "mappings": [
+    { "source": "open-source/docs/EVIDENCE-HANDOFF.md", "destination": "docs/EVIDENCE-HANDOFF.md", "kind": "file" },
     { "source": "LICENSE", "destination": "LICENSE", "kind": "file" },
     { "source": "open-source/README.md", "destination": "README.md", "kind": "file" },
     { "source": "open-source/NOTICE", "destination": "NOTICE", "kind": "file" },

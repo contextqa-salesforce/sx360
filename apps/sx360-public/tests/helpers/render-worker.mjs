@@ -1,3 +1,10 @@
+// Use Vinext's Node prerender adapter for the optional Worker tracing module.
+// This does not supply live Worker credentials or remove application assertions.
+const { registerPrerenderCloudflareLoader } = await import(
+  new URL("./build/prerender-cloudflare-loader.js", import.meta.resolve("vinext"))
+);
+registerPrerenderCloudflareLoader();
+
 export async function renderWorker(
   path = "/",
   forwardedHost = "localhost",

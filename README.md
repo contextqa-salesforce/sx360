@@ -10,6 +10,21 @@ It is useful before a release review because it turns scattered release notes,
 test links, and assumptions into one explicit register. It does not replace
 engineering judgment or promise that a release is safe.
 
+## Start with one Salesforce release
+
+1. Run the register locally using the quick start below and load the synthetic sample.
+2. Review one change, its accountable owner, validation target and missing evidence.
+3. Export a buyer-safe report and inspect it before sharing. Sample outcomes are illustrative, not customer release proof.
+
+**[Book a Salesforce Release Readiness Review](https://contextqa.com/salesforce-release-testing/)** to walk one business process through impact review and sandbox UI/API verification with ContextQA. The review is a separate service; the community register remains free to use without booking.
+
+| Your next step | Resource | Scope |
+|---|---|---|
+| Prepare the release decision | [Seasonal readiness guide](https://learning.contextqa.com/packaged-application-testing/salesforce-testing/seasonal-release-readiness) | Review checklist and evidence expectations |
+| Practice business assertions | [Playwright starter](https://github.com/contextqaai/salesforce-playwright-starter) or [Selenium starter](https://github.com/contextqaai/salesforce-selenium-starter) | The same 12 synthetic browser scenarios in two frameworks; optional native API checks are separate |
+| Bring reviewed results into this register | [Evidence handoff](docs/EVIDENCE-HANDOFF.md) | Manual/CSV review; no automatic org scan or runner connection |
+| Understand separate org intelligence | [SX360 capability guide](https://learning.contextqa.com/packaged-application-testing/salesforce-testing/sx360-release-intelligence) | Local internal tooling and its delivery limits; not bundled in this repo |
+
 ## Who it helps and why
 
 - **Release owners:** bring changes, owners and missing proof into one review before a release deadline.
@@ -82,7 +97,9 @@ Built with [ContextQA](https://contextqa.com/?utm_source=github&utm_medium=devel
 Requirements: Node.js 22.13 or newer and npm.
 
 ```bash
-npm install
+git clone https://github.com/contextqa-salesforce/sx360.git
+cd sx360
+npm ci
 cp apps/sx360-public/.openai/hosting.example.json \
   apps/sx360-public/.openai/hosting.json
 npm run dev

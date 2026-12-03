@@ -24,7 +24,7 @@ import {
 } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Open-source Salesforce Release Readiness",
+  title: { absolute: "Open-source Salesforce Release Readiness · SX360" },
   description:
     "Turn Salesforce changes into an accountable release decision locally, find evidence gaps, and reuse open test assets without uploading org data.",
   alternates: { canonical: "/" },

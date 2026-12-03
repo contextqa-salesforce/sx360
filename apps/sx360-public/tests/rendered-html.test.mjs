@@ -56,7 +56,7 @@ test("server-renders the SX360 acquisition page and stable metadata", async () =
   assert.match(html, /FAQPage/);
   assert.match(
     html,
-    /rel="canonical" href="https:\/\/sx360-open-source\.deep-inbound\.chatgpt\.site\/"/i,
+    /rel="canonical" href="https:\/\/sx360-open-source\.deep-inbound\.chatgpt\.site\/?"/i,
   );
   assert.doesNotMatch(html, /codex-preview/);
   assert.doesNotMatch(html, /Your site is taking shape/);
@@ -137,11 +137,20 @@ test("sanitizes document queries for wildcard and RSC navigation requests", asyn
     assert.equal(location.searchParams.get("email"), null);
     assert.equal(location.searchParams.get("token"), null);
 
-    const sanitized = await render(
+    let sanitized = await render(
       `${location.pathname}${location.search}`,
       "localhost",
       { headers: testCase.headers },
     );
+    // The updated RSC runtime can canonicalize an arbitrary client cache key.
+    // Follow only a same-origin redirect and verify it keeps private input out.
+    for (let hop = 0; hop < 2 && sanitized.status === 307 && testCase.expectedRsc; hop += 1) {
+      const redirected = new URL(sanitized.headers.get("location"), location);
+      assert.equal(redirected.origin, location.origin);
+      assert.equal(redirected.searchParams.get("email"), null);
+      assert.equal(redirected.searchParams.get("token"), null);
+      sanitized = await render(`${redirected.pathname}${redirected.search}`, "localhost", { headers: testCase.headers });
+    }
     assert.equal(sanitized.status, 200, testCase.name);
     const body = await sanitized.text();
     assert.doesNotMatch(
@@ -524,7 +533,8 @@ test("keeps the public workspace acquisition-only and self-contained", async () 
   );
 
   const builtAssets = await readdir(
-    new URL("../dist/client/assets", import.meta.url),
+    new URL("../dist/client", import.meta.url),
+    { recursive: true },
   );
   assert.ok(
     builtAssets.some((file) => file.endsWith(".js.br")),
