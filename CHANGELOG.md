@@ -5,6 +5,13 @@ follows Keep a Changelog and releases use semantic versioning where practical.
 
 ## [Unreleased]
 
+### Dependency and onboarding maintenance
+
+- Refreshed locked transitive packages and pinned patched ws/fflate plus a scoped esbuild version for the legacy schema loader; dependency audit now reports zero findings.
+- Added a Claude Code setup prompt and clarified that Selenium/Playwright labs are optional, not register prerequisites.
+- Added a non-overwriting placeholder setup command to the community package and bound local development to loopback.
+
+
 ### Changed
 
 - Added a Salesforce evaluation path linking the readiness review, public browser starters and evidence handoff.

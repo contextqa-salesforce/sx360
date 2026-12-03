@@ -25,6 +25,58 @@ engineering judgment or promise that a release is safe.
 | Bring reviewed results into this register | [Evidence handoff](docs/EVIDENCE-HANDOFF.md) | Manual/CSV review; no automatic org scan or runner connection |
 | Understand separate org intelligence | [SX360 capability guide](https://learning.contextqa.com/packaged-application-testing/salesforce-testing/sx360-release-intelligence) | Local internal tooling and its delivery limits; not bundled in this repo |
 
+## Start here with Claude Code
+
+**Want the release register? Stay in this repository.** You do not need Selenium,
+Playwright, a Salesforce account, an API key, or a ContextQA subscription to try
+its synthetic sample. Selenium and Playwright are optional learning labs for
+writing tests; choose one only if that is your goal. Existing teams can keep
+their own runner and manually bring reviewed results into the register.
+
+Clone this repo, open its folder in Claude Code (or another coding assistant
+with terminal access), and paste:
+
+```text
+Help me run this SX360 community repository locally and show me the sample
+release evidence register. First read README.md, package.json and any applicable
+AGENTS.md. Confirm this is contextqa-salesforce/sx360, not sx360-internal or a
+Selenium/Playwright starter. Explain that this app records reviewed evidence;
+it does not scan Salesforce or run Salesforce tests.
+
+Check my OS, Node and npm. Use Node 24 LTS on macOS, Linux or Windows via WSL;
+if a prerequisite is missing, explain the smallest required installation and
+wait for me to complete or approve it. Do not install global tools silently.
+Keep existing local files and uncommitted changes intact.
+
+Run npm ci, then npm run setup:local. This creates only missing placeholder
+hosting configuration; never overwrite an existing configuration. Run npm test,
+npm run typecheck, npm run lint, npm run verify:public-tree and npm audit.
+Investigate failures and report the cause; do not suppress assertions, force
+major dependency changes, or claim a pass without command output.
+
+Start npm run dev on loopback only. Use the actual available port reported by
+the server and open /tools/release-readiness. Verify the page responds. If you
+have browser access, load the synthetic sample, inspect missing evidence,
+change one sample row and verify that the decision updates, then export the
+buyer-safe CSV and check its contents. Otherwise give me a short checklist and
+say that browser interaction is unverified. Do not infer a passing real release
+from synthetic sample results.
+
+Use synthetic data only. Do not request Salesforce credentials, connect an org,
+install another test framework, publish, deploy, send messages or upload files.
+Do not read my private .env files or paste secrets into this chat. No cloud
+account or paid service is required for this local exercise.
+
+Finish with the local URL, what passed/failed/not checked, how to stop the
+server, and a three-step walkthrough. If I later want test-automation practice,
+explain the optional Selenium versus Playwright choice; neither is required
+for this register. Do not promise that setup or my release is risk-free.
+```
+
+Claude Code needs permission to run local commands. A chat-only assistant can
+explain the steps but cannot verify your machine. The prompt reduces setup work;
+it does not remove prerequisite or environment failures.
+
 ## Who it helps and why
 
 - **Release owners:** bring changes, owners and missing proof into one review before a release deadline.
@@ -94,14 +146,13 @@ Built with [ContextQA](https://contextqa.com/?utm_source=github&utm_medium=devel
 
 ## Quick start
 
-Requirements: Node.js 22.13 or newer and npm.
+Recommended: Node.js 24 LTS and npm on macOS, Linux or Windows via WSL (minimum Node.js 22.13).
 
 ```bash
 git clone https://github.com/contextqa-salesforce/sx360.git
 cd sx360
 npm ci
-cp apps/sx360-public/.openai/hosting.example.json \
-  apps/sx360-public/.openai/hosting.json
+npm run setup:local
 npm run dev
 ```
 
