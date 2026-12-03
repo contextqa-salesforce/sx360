@@ -21,9 +21,14 @@
     "test:public": "npm --workspace @sx360/public run test",
     "typecheck": "npm --workspace @sx360/public run typecheck",
     "lint": "npm --workspace @sx360/public run lint",
-    "verify:public-tree": "node scripts/verify-public-tree.mjs"
+    "verify:public-tree": "node scripts/verify-public-tree.mjs",
+    "setup:local": "node scripts/setup-local.mjs"
   },
   "overrides": {
-    "ws": "8.23.1"
+    "ws": "8.23.1",
+    "fflate": "0.7.5",
+    "@esbuild-kit/core-utils": {
+      "esbuild": "0.25.12"
+    }
   }
 }
