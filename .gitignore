@@ -18,3 +18,6 @@ apps/sx360-public/.openai/hosting.json
 
 # Local release data must stay on the user's machine.
 .sx360/
+
+# Generated framework type references.
+apps/sx360-public/next-env.d.ts

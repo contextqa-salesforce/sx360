@@ -5,6 +5,15 @@ follows Keep a Changelog and releases use semantic versioning where practical.
 
 ## [Unreleased]
 
+### Changed
+
+- Added a Salesforce evaluation path linking the readiness review, public browser starters and evidence handoff.
+- Made fresh-clone setup explicit and reproducible with `npm ci`.
+- Added the reviewed evidence guide to the clean-export manifest.
+- Updated the application toolchain and pinned patched WebSocket dependencies; no high or critical findings remain in the dependency audit. Eight moderate transitive findings remain in build/development tooling.
+- Adapted the build and rendering harness to current Vinext; preserved privacy, metadata and accessibility assertions.
+- Added CI for tests, types, lint, public-tree boundaries and high/critical dependency findings.
+
 ### Planned
 
 - Feedback-driven improvements to import mapping and report clarity.

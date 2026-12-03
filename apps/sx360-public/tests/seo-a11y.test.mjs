@@ -121,7 +121,7 @@ test("every public HTML route has a durable semantic and metadata contract", asy
 
     const canonicals = tags(html, "link")
       .filter((tag) => attribute(tag, "rel") === "canonical")
-      .map((tag) => attribute(tag, "href"));
+      .map((tag) => new URL(attribute(tag, "href")).href);
     assert.deepEqual(canonicals, [canonicalFor(path)]);
 
     const descriptions = metaValues(html, "name", "description");
@@ -133,7 +133,7 @@ test("every public HTML route has a durable semantic and metadata contract", asy
       assert.equal(metaValues(html, "property", "og:image").length, 1);
       assert.equal(metaValues(html, "property", "og:image:alt").length, 1);
       assert.equal(metaValues(html, "name", "twitter:image").length, 1);
-      assert.equal(metaValues(html, "property", "og:url")[0], canonicalFor(path));
+      assert.equal(new URL(metaValues(html, "property", "og:url")[0]).href, canonicalFor(path));
     } else {
       assert.match(metaValues(html, "name", "robots")[0] ?? "", /noindex/);
     }

@@ -34,3 +34,7 @@ The register evaluates supplied claims. It does not authenticate to the runner, 
 For external sharing, inspect the buyer-safe export and remove identifying details that are not approved for the audience. Keep raw org captures and detailed run evidence in the authorized system. A source-backed dependency map is useful context, but it is not execution evidence.
 
 Learn about [ContextQA](https://contextqa.com/?utm_source=github&utm_medium=developer_referral&utm_campaign=sx360&utm_content=evidence_handoff) separately from this open, provider-neutral register.
+
+## Choose a next step
+
+Use the [Salesforce readiness guide](https://learning.contextqa.com/packaged-application-testing/salesforce-testing/seasonal-release-readiness) to plan the review. For a working session on one business process in your sandbox, [book a Salesforce Release Readiness Review](https://contextqa.com/salesforce-release-testing/). Keep unexecuted, failed and stale checks visible when sharing the report.

@@ -22,5 +22,8 @@
     "typecheck": "npm --workspace @sx360/public run typecheck",
     "lint": "npm --workspace @sx360/public run lint",
     "verify:public-tree": "node scripts/verify-public-tree.mjs"
+  },
+  "overrides": {
+    "ws": "8.23.1"
   }
 }
